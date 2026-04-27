@@ -1,0 +1,10 @@
+﻿barcode;name;description;sellingPrice;originalPrice;category
+10001;Apple;Fresh red apple;1.00;0.80;Fruit
+10002;Banana;Organic ripe banana;0.50;0.30;Fruit
+20001;Shampoo;Herbal shampoo 250ml;5.50;4.00;Cosmetics
+20002;Soap;Natural lavender soap;2.00;1.50;Cosmetics
+30001;Notebook;A5 lined notebook;3.00;2.20;Stationery
+30002;Pen;Blue ink ballpoint pen;1.20;0.80;Stationery
+40001;Milk;1L whole milk;1.50;1.20;Dairy
+40002;Cheese;Cheddar cheese 200g;4.00;3.20;Dairy
+5287000207485;Petra;200g Tissue;0.50;0.40;Stationary

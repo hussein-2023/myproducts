@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Update Product</title>
+</head>
+<body>
+  <h1>Update Product</h1>
+  <input type="text" id="searchBox" placeholder="Enter barcode or name">
+  <button onclick="searchProduct()">Search</button>
+
+  <form id="updateForm">
+    <label>Barcode: <input type="text" id="barcode"></label><br>
+    <label>Name: <input type="text" id="name"></label><br>
+    <label>Description: <input type="text" id="description"></label><br>
+    <label>Selling Price: <input type="number" id="sellingPrice" step="0.01"></label><br>
+    <label>Original Price: <input type="number" id="originalPrice" step="0.01"></label><br>
+    <label>Category: <input type="text" id="category"></label><br>
+    <button type="button" onclick="updateProduct()">Update</button>
+  </form>
+
+  <button onclick="window.location.href='insert.html'">Go to Insert Page</button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script>
+    let products = [];
+
+    window.onload = function() {
+      fetch("products.csv")
+        .then(response => response.text())
+        .then(text => {
+          const results = Papa.parse(text, { header: true, delimiter: ";" });
+          products = results.data.filter(p => p.barcode);
+        });
+    };
+
+    function searchProduct() {
+      const query = document.getElementById("searchBox").value.toLowerCase();
+      const product = products.find(p =>
+        p.barcode.toLowerCase() === query || p.name.toLowerCase() === query
+      );
+      if (product) {
+        document.getElementById("barcode").value = product.barcode;
+        document.getElementById("name").value = product.name;
+        document.getElementById("description").value = product.description;
+        document.getElementById("sellingPrice").value = product.sellingPrice;
+        document.getElementById("originalPrice").value = product.originalPrice;
+        document.getElementById("category").value = product.category;
+      } else {
+        alert("Product not found");
+      }
+    }
+
+    function updateProduct() {
+      const updated = {
+        barcode: document.getElementById("barcode").value,
+        name: document.getElementById("name").value,
+        description: document.getElementById("description").value,
+        sellingPrice: document.getElementById("sellingPrice").value,
+        originalPrice: document.getElementById("originalPrice").value,
+        category: document.getElementById("category").value
+      };
+
+      // Update products.csv (requires server-side handling)
+      alert("Product updated: " + JSON.stringify(updated));
+    }
+  </script>
+</body>
+</html>

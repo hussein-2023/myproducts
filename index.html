@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Offline Store Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Offline Store Manager</h1>
+
+  <!-- Search and Filter -->
+  <div id="searchSection">
+    <input type="text" id="searchBox" placeholder="Search by name or barcode">
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+    </select>
+    <button onclick="searchProducts()">Search</button>
+  </div>
+
+  <!-- Product Results -->
+  <h2>Search Results</h2>
+  <table id="productTable">
+    <thead>
+      <tr>
+        <th>Barcode</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Selling Price</th>
+        <th>Original Price</th>
+        <th>Category</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Barcode Scanner -->
+
+  <h2>Scan Barcode</h2>
+<button onclick="startScanner()">Start Scanner</button>
+<button onclick="stopScanner(document.getElementById('preview'))">✕ Stop Scanner</button>
+<video id="preview" style="width:300px;"></video>
+
+
+  <!-- Invoice Section -->
+  <div id="invoice">
+    <h2>Invoice</h2>
+    <table id="invoiceTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Qty</th>
+      <th>Price</th>
+      <th>Subtotal</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+    <h3>Total: $<span id="total">0.00</span></h3>
+    <button onclick="printInvoice()">Print Invoice</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+  <script src="https://unpkg.com/@zxing/library@latest"></script>
+  <script src="script.js"></script>
+</body>
+</html>
